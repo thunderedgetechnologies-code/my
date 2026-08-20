@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #050b18;
+  --color-navy-900: #081425;
+  --color-navy-800: #0d1d38;
+  --color-navy-700: #16305a;
+  --color-navy-600: #1e3f73;
+  --color-blue-600: #0c5adb;
+  --color-blue-500: #1d74f5;
+  --color-cyan-400: #3ecbff;
+  --color-cyan-300: #7adfff;
+  --color-gold-500: #c4a35a;
+  --color-gold-400: #d4b76e;
+  --color-ink: #152033;
+  --color-muted: #5b6b7c;
+  --color-line: #e4e9f0;
+  --color-paper: #f5f7fb;
+  --color-cream: #f7f1e6;
+  --font-sans: var(--font-body), "Segoe UI", sans-serif;
+  --font-display: var(--font-display), "Segoe UI", sans-serif;
+  --font-luxury: var(--font-luxury), Georgia, serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #0c5adb;
+  color: white;
+}
+
+.display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.prose-cms h1,
+.prose-cms h2,
+.prose-cms h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  color: var(--color-navy-900);
+  margin: 1.4em 0 0.5em;
+}
+
+.prose-cms h1 {
+  font-size: 2rem;
+}
+
+.prose-cms h2 {
+  font-size: 1.55rem;
+}
+
+.prose-cms h3 {
+  font-size: 1.2rem;
+}
+
+.prose-cms p,
+.prose-cms li {
+  color: var(--color-muted);
+  line-height: 1.75;
+}
+
+.prose-cms p {
+  margin: 0.85em 0;
+}
+
+.prose-cms ul {
+  margin: 0.85em 0 0.85em 1.2em;
+  list-style: disc;
+}
+
+.prose-cms a {
+  color: var(--color-blue-600);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.grid-overlay {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(12, 90, 219, 0.38), transparent 55%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(62, 203, 255, 0.16), transparent 50%),
+    radial-gradient(ellipse 50% 60% at 50% 50%, rgba(8, 20, 37, 0.4), transparent 70%);
+}
