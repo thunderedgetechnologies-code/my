@@ -1,6 +1,8 @@
+import { whatsappHref } from "@/lib/content";
+
 export function WhatsAppButton({ number }: { number: string }) {
   if (!number) return null;
-  const href = `https://wa.me/${number.replace(/\D/g, "")}`;
+  const href = whatsappHref(number);
   return (
     <a
       href={href}

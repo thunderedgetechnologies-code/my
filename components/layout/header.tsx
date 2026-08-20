@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Logo } from "@/components/layout/logo";
 import { ButtonLink } from "@/components/ui/button";
+import { telHref } from "@/lib/content";
 import { cn } from "@/lib/utils";
 import type { CmsPage } from "@/lib/store";
 
@@ -15,7 +16,13 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader({ extraPages }: { extraPages: CmsPage[] }) {
+export function SiteHeader({
+  extraPages,
+  phone,
+}: {
+  extraPages: CmsPage[];
+  phone?: string;
+}) {
   const [open, setOpen] = useState(false);
   const all = [
     ...links,
@@ -28,6 +35,11 @@ export function SiteHeader({ extraPages }: { extraPages: CmsPage[] }) {
         <div className="mx-auto flex h-9 max-w-6xl items-center justify-between px-8">
           <p>Bengaluru · WeWork Embassy TechVillage</p>
           <div className="flex items-center gap-5">
+            {phone ? (
+              <a href={telHref(phone)} className="hover:text-white">
+                {phone}
+              </a>
+            ) : null}
             <Link href="https://cloud.thunderedgetechnologies.com/" className="hover:text-white">
               Client portal
             </Link>
@@ -83,6 +95,11 @@ export function SiteHeader({ extraPages }: { extraPages: CmsPage[] }) {
               {link.label}
             </Link>
           ))}
+          {phone ? (
+            <a href={telHref(phone)} className="py-2 text-white/80">
+              Call {phone}
+            </a>
+          ) : null}
           <Link
             href="/enquiry"
             className="mt-3 py-2 text-cyan-300"

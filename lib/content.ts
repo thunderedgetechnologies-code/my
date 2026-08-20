@@ -8,8 +8,8 @@ export const defaultSite = {
   portalUrl: "https://cloud.thunderedgetechnologies.com/",
   locale: "en_IN",
   email: "thunderedgetechnologies@gmail.com",
-  phone: "",
-  whatsapp: "",
+  phone: "+91 99449 41588",
+  whatsapp: "919944941588",
   addressLine1: "BLOCK-L, WeWork Embassy TechVillage",
   addressLine2: "Outer Ring Rd, Devarabisanahalli, Bellandur",
   city: "Bengaluru",
@@ -194,6 +194,22 @@ export const brands = [
     cta: "Join the waitlist",
   },
 ] as const;
+
+export function phoneDigits(value: string) {
+  let digits = value.replace(/\D/g, "");
+  if (digits.length === 10) digits = `91${digits}`;
+  return digits;
+}
+
+export function telHref(phone: string) {
+  const digits = phoneDigits(phone);
+  return digits ? `tel:+${digits}` : "";
+}
+
+export function whatsappHref(number: string) {
+  const digits = phoneDigits(number);
+  return digits ? `https://wa.me/${digits}` : "";
+}
 
 export function formatAddress(s: {
   addressLine1: string;

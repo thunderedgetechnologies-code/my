@@ -1,6 +1,8 @@
 import { PageHero, pageMeta } from "@/components/layout/page-hero";
 import { Container, Section } from "@/components/layout/container";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
+import { getSettings } from "@/lib/store";
+import { telHref } from "@/lib/content";
 
 export const metadata = pageMeta(
   "Request a consultation",
@@ -8,6 +10,7 @@ export const metadata = pageMeta(
 );
 
 export default function EnquiryPage() {
+  const settings = getSettings();
   return (
     <>
       <PageHero
@@ -27,6 +30,17 @@ export default function EnquiryPage() {
               <li>— A timeline (this month / this quarter / exploring)</li>
               <li>— Budget range, if you have one</li>
             </ul>
+            {settings.phone ? (
+              <p className="mt-8 text-sm text-ink">
+                Prefer a call?{" "}
+                <a
+                  href={telHref(settings.phone)}
+                  className="font-semibold text-blue-600"
+                >
+                  {settings.phone}
+                </a>
+              </p>
+            ) : null}
           </div>
           <div className="border border-line bg-paper p-6 sm:p-8">
             <EnquiryForm />

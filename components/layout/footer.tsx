@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
 import { Container } from "@/components/layout/container";
-import { services, brands, formatAddress } from "@/lib/content";
+import { services, brands, formatAddress, telHref } from "@/lib/content";
 import type { getSettings } from "@/lib/store";
 import type { CmsPage } from "@/lib/store";
 
@@ -90,7 +90,7 @@ export function SiteFooter({
           ) : null}
           {settings.phone ? (
             <a
-              href={`tel:${settings.phone}`}
+              href={telHref(settings.phone)}
               className="mt-2 block text-sm text-white/80 hover:text-white"
             >
               {settings.phone}

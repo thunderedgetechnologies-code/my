@@ -77,6 +77,8 @@ export function readStore(): StoreData {
   const raw = fs.readFileSync(filePath, "utf8");
   const parsed = JSON.parse(raw) as StoreData;
   parsed.settings = { ...defaultSite, ...parsed.settings };
+  if (!parsed.settings.phone) parsed.settings.phone = defaultSite.phone;
+  if (!parsed.settings.whatsapp) parsed.settings.whatsapp = defaultSite.whatsapp;
   parsed.enquiries = parsed.enquiries ?? [];
   parsed.pages = parsed.pages ?? [];
   return parsed;

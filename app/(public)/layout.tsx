@@ -14,7 +14,7 @@ export default function PublicLayout({
   const extraPages = getNavPages();
   return (
     <>
-      <SiteHeader extraPages={extraPages} />
+      <SiteHeader extraPages={extraPages} phone={settings.phone} />
       <main>{children}</main>
       <SiteFooter settings={settings} extraPages={extraPages} />
       <WhatsAppButton number={settings.whatsapp} />

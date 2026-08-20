@@ -56,4 +56,4 @@ Logo artwork is taken from the previous Thunder Edge preview (lightning mark + w
 ## Notes
 
 - Enquiries are stored in `data/cms.json` on the server disk. Point that file at persistent storage in production, or replace the store with a database.
-- Phone and WhatsApp are empty until you add them in Settings. A WhatsApp button appears only when digits are saved.
+- Phone: +91 99449 41588. WhatsApp uses the same number (floating button on every public page). You can still change both in Admin → Settings.

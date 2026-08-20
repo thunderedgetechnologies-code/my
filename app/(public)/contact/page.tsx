@@ -1,4 +1,4 @@
-import { formatAddress } from "@/lib/content";
+import { formatAddress, telHref, whatsappHref } from "@/lib/content";
 import { getSettings } from "@/lib/store";
 import { PageHero, pageMeta } from "@/components/layout/page-hero";
 import { Container, Section } from "@/components/layout/container";
@@ -42,8 +42,21 @@ export default function ContactPage() {
             {settings.phone ? (
               <div>
                 <p className="eyebrow text-blue-600">Phone</p>
-                <a href={`tel:${settings.phone}`} className="mt-3 block text-sm">
+                <a href={telHref(settings.phone)} className="mt-3 block text-sm">
                   {settings.phone}
+                </a>
+              </div>
+            ) : null}
+            {settings.whatsapp ? (
+              <div>
+                <p className="eyebrow text-blue-600">WhatsApp</p>
+                <a
+                  href={whatsappHref(settings.whatsapp)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="mt-3 block text-sm text-blue-600"
+                >
+                  Chat on WhatsApp
                 </a>
               </div>
             ) : null}
