@@ -10,6 +10,7 @@ export function ProductPage() {
   const { addToCart, toggleWishlist, wishlist, products } = useStore();
   const [active, setActive] = useState(0);
   const [added, setAdded] = useState(false);
+  const [variantId, setVariantId] = useState<number | null>(null);
 
   if (!product) {
     return (
@@ -21,6 +22,15 @@ export function ProductPage() {
   }
 
   const selected = product;
+  const chosenVariantId =
+    variantId ??
+    selected.variants.find((variant) => variant.available)?.id ??
+    selected.variants[0]?.id ??
+    null;
+  const variant = selected.variants.find((entry) => entry.id === chosenVariantId) ?? selected.variants[0];
+  const price = variant?.price || selected.price;
+  const mrp = variant?.compareAt || selected.mrp;
+  const canBuy = price > 0 && (variant ? variant.available : selected.inStock);
   const related = products
     .filter((item) => item.category === selected.category && item.id !== selected.id)
     .slice(0, 4);
@@ -28,7 +38,8 @@ export function ProductPage() {
   const image = selected.images[active] || selected.image;
 
   function onAdd() {
-    addToCart(selected.id);
+    if (!canBuy) return;
+    addToCart(selected.id, 1, chosenVariantId);
     setAdded(true);
     window.setTimeout(() => setAdded(false), 1600);
   }
@@ -57,15 +68,33 @@ export function ProductPage() {
           <p className="eyebrow">{product.category}</p>
           <h1>{product.name}</h1>
           <p className="price xl">
-            <strong>{inr(product.price)}</strong>
-            {product.mrp > product.price && (
+            <strong>{price > 0 ? inr(price) : "Price on request"}</strong>
+            {mrp > price && price > 0 && (
               <>
-                <s>{inr(product.mrp)}</s>
-                <span className="save">Save {product.discount}%</span>
+                <s>{inr(mrp)}</s>
+                <span className="save">Save {Math.round((1 - price / mrp) * 100)}%</span>
               </>
             )}
           </p>
-          <p className="sku">SKU {product.sku || "—"} · {product.inStock ? "Ready to ship" : "Made to order"}</p>
+          <p className="sku">
+            SKU {variant?.sku || selected.sku || "—"} ·{" "}
+            {canBuy ? "Ready to ship" : price > 0 ? "Made to order" : "Contact to order"}
+          </p>
+          {selected.variants.length > 1 && (
+            <div className="variants">
+              {selected.variants.map((entry) => (
+                <button
+                  key={entry.id}
+                  type="button"
+                  className={entry.id === chosenVariantId ? "on" : ""}
+                  disabled={!entry.available && entry.price > 0}
+                  onClick={() => setVariantId(entry.id)}
+                >
+                  {entry.title}
+                </button>
+              ))}
+            </div>
+          )}
           {product.description && <p className="desc">{product.description}</p>}
           {product.tags.length > 0 && (
             <div className="tags">
@@ -77,8 +106,8 @@ export function ProductPage() {
             </div>
           )}
           <div className="buy-actions">
-            <button type="button" className="btn" onClick={onAdd}>
-              {added ? "Added to bag" : "Add to bag"}
+            <button type="button" className="btn" onClick={onAdd} disabled={!canBuy}>
+              {added ? "Added to bag" : canBuy ? "Add to bag" : "Unavailable"}
             </button>
             <button type="button" className="btn ghost-btn" onClick={() => toggleWishlist(product.id)}>
               {loved ? "Saved" : "Save"}

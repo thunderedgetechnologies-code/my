@@ -31,25 +31,28 @@ export function CartPage() {
           {cart.map((item) => {
             const product = getProduct(item.productId);
             if (!product) return null;
+            const variant = product.variants.find((entry) => entry.id === item.variantId);
+            const price = variant?.price || product.price;
             return (
-              <li key={item.productId}>
+              <li key={`${item.productId}-${item.variantId ?? "default"}`}>
                 <img src={product.image} alt="" />
                 <div>
                   <Link to={`/product/${product.slug}`}>{product.name}</Link>
-                  <p>{inr(product.price)}</p>
+                  {variant && variant.title !== "Default Title" && <p className="sku">{variant.title}</p>}
+                  <p>{inr(price)}</p>
                   <div className="qty">
-                    <button type="button" onClick={() => setQuantity(item.productId, item.quantity - 1)}>
+                    <button type="button" onClick={() => setQuantity(item.productId, item.quantity - 1, item.variantId)}>
                       −
                     </button>
                     <span>{item.quantity}</span>
-                    <button type="button" onClick={() => setQuantity(item.productId, item.quantity + 1)}>
+                    <button type="button" onClick={() => setQuantity(item.productId, item.quantity + 1, item.variantId)}>
                       +
                     </button>
                   </div>
                 </div>
                 <div className="line">
-                  <strong>{inr(product.price * item.quantity)}</strong>
-                  <button type="button" className="text-link" onClick={() => removeFromCart(item.productId)}>
+                  <strong>{inr(price * item.quantity)}</strong>
+                  <button type="button" className="text-link" onClick={() => removeFromCart(item.productId, item.variantId)}>
                     Remove
                   </button>
                 </div>

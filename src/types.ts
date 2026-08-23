@@ -32,5 +32,6 @@ export type Product = {
 
 export type CartItem = {
   productId: string;
+  variantId: number | null;
   quantity: number;
 };

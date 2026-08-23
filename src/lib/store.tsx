@@ -16,9 +16,9 @@ type StoreContextValue = {
   products: Product[];
   cart: CartItem[];
   wishlist: string[];
-  addToCart: (productId: string, quantity?: number) => void;
-  removeFromCart: (productId: string) => void;
-  setQuantity: (productId: string, quantity: number) => void;
+  addToCart: (productId: string, quantity?: number, variantId?: number | null) => void;
+  removeFromCart: (productId: string, variantId?: number | null) => void;
+  setQuantity: (productId: string, quantity: number, variantId?: number | null) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   cartCount: number;
@@ -37,7 +37,13 @@ function readJson<T>(key: string, fallback: T): T {
 }
 
 export function StoreProvider({ children }: { children: ReactNode }) {
-  const [cart, setCart] = useState<CartItem[]>(() => readJson("elvixaa-cart", []));
+  const [cart, setCart] = useState<CartItem[]>(() =>
+    readJson<CartItem[]>("elvixaa-cart", []).map((item) => ({
+      productId: item.productId,
+      variantId: item.variantId ?? null,
+      quantity: item.quantity,
+    })),
+  );
   const [wishlist, setWishlist] = useState<string[]>(() => readJson("elvixaa-wishlist", []));
 
   useEffect(() => {
@@ -54,28 +60,40 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       products: PRODUCTS,
       cart,
       wishlist,
-      addToCart(productId, quantity = 1) {
+      addToCart(productId, quantity = 1, variantId: number | null = null) {
+        const product = productMap.get(productId);
+        const resolvedVariant =
+          variantId ??
+          product?.variants.find((variant) => variant.available)?.id ??
+          product?.variants[0]?.id ??
+          null;
         setCart((current) => {
-          const existing = current.find((item) => item.productId === productId);
+          const existing = current.find(
+            (item) => item.productId === productId && item.variantId === resolvedVariant,
+          );
           if (existing) {
             return current.map((item) =>
-              item.productId === productId
+              item.productId === productId && item.variantId === resolvedVariant
                 ? { ...item, quantity: item.quantity + quantity }
                 : item,
             );
           }
-          return [...current, { productId, quantity }];
+          return [...current, { productId, variantId: resolvedVariant, quantity }];
         });
       },
-      removeFromCart(productId) {
-        setCart((current) => current.filter((item) => item.productId !== productId));
+      removeFromCart(productId, variantId: number | null = null) {
+        setCart((current) =>
+          current.filter((item) => !(item.productId === productId && item.variantId === variantId)),
+        );
       },
-      setQuantity(productId, quantity) {
+      setQuantity(productId, quantity, variantId: number | null = null) {
         setCart((current) =>
           quantity <= 0
-            ? current.filter((item) => item.productId !== productId)
+            ? current.filter((item) => !(item.productId === productId && item.variantId === variantId))
             : current.map((item) =>
-                item.productId === productId ? { ...item, quantity } : item,
+                item.productId === productId && item.variantId === variantId
+                  ? { ...item, quantity }
+                  : item,
               ),
         );
       },
@@ -92,7 +110,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       cartCount: cart.reduce((sum, item) => sum + item.quantity, 0),
       cartTotal: cart.reduce((sum, item) => {
         const product = productMap.get(item.productId);
-        return sum + (product ? product.price * item.quantity : 0);
+        if (!product) return sum;
+        const variant = product.variants.find((entry) => entry.id === item.variantId);
+        const price = variant?.price || product.price;
+        return sum + price * item.quantity;
       }, 0),
     };
   }, [cart, wishlist]);

@@ -14,7 +14,14 @@ export function CheckoutPage() {
       cart
         .map((item) => {
           const product = getProduct(item.productId);
-          return product ? { product, quantity: item.quantity } : null;
+          if (!product) return null;
+          const variant = product.variants.find((entry) => entry.id === item.variantId);
+          return {
+            product,
+            quantity: item.quantity,
+            variant,
+            price: variant?.price || product.price,
+          };
         })
         .filter((line): line is NonNullable<typeof line> => Boolean(line)),
     [cart],
@@ -92,12 +99,13 @@ export function CheckoutPage() {
         </form>
         <aside className="summary">
           <h2>Your bag</h2>
-          {lines.map(({ product, quantity }) => (
-            <p key={product.id}>
+          {lines.map(({ product, quantity, variant, price }) => (
+            <p key={`${product.id}-${variant?.id ?? "default"}`}>
               <span>
-                {product.name} × {quantity}
+                {product.name}
+                {variant && variant.title !== "Default Title" ? ` · ${variant.title}` : ""} × {quantity}
               </span>
-              <strong>{inr(product.price * quantity)}</strong>
+              <strong>{inr(price * quantity)}</strong>
             </p>
           ))}
           <p>

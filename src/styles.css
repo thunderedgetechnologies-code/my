@@ -457,8 +457,30 @@ main {
   cursor: pointer;
 }
 
-.thumbs button.on {
+.thumbs button.on,
+.variants button.on {
   border-color: var(--gold);
+}
+
+.variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.variants button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .thumbs img {
